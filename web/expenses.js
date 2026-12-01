@@ -13,12 +13,22 @@ function themeMode(){
 }
 function applyTheme(){
  const root=document.documentElement;
+ const look=S.look==='glass'?'glass':'classic';
+ if(root.getAttribute('data-look')!==look)root.setAttribute('data-look',look);
+ if(typeof tab!=='undefined'&&root.getAttribute('data-tab')!==tab)root.setAttribute('data-tab',tab);
+ const sel=$('#lookSel');if(sel&&sel.value!==look)sel.value=look;
  if(S.theme==='dark'||S.theme==='light')root.setAttribute('data-theme',S.theme);else root.removeAttribute('data-theme');
  const btn=$('#themeBtn');
- if(btn){const next=themeMode()==='dark'?'Day mode':'Night mode';if(btn.textContent!==next)btn.textContent=next}
+ if(btn){const next=look==='glass'?(S.theme==='light'?'Night mode':'Day mode'):(themeMode()==='dark'?'Day mode':'Night mode');if(btn.textContent!==next)btn.textContent=next}
+}
+function setLook(v){
+ S.look=v==='glass'?'glass':'classic';
+ save();applyTheme()
 }
 function toggleTheme(){
- S.theme=themeMode()==='dark'?'light':'dark';
+ /* Glass is night by default; it turns white only when Day mode is chosen. Classic keeps following the system until a choice is made. */
+ if(S.look==='glass')S.theme=S.theme==='light'?'dark':'light';
+ else S.theme=themeMode()==='dark'?'light':'dark';
  save();applyTheme()
 }
 

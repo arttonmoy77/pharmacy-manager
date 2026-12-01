@@ -55,6 +55,7 @@ function initFeatures(){
  S.movements=Array.isArray(S.movements)?S.movements:[];
  S.purchases=Array.isArray(S.purchases)?S.purchases:[];
  S.expenses=Array.isArray(S.expenses)?S.expenses:[];
+ S.catalog=Array.isArray(S.catalog)?S.catalog:[];
  ensureCEO();
  S.meds.forEach(m=>{if(m.unitCost==null)m.unitCost=null;if(m.barcode==null)m.barcode=''});
  TABS.push(['buy','Purchases'],['staff','Staff & activity']);
@@ -115,7 +116,7 @@ function showLoginPanel(kind){
    setDialog(title,`<p style="color:var(--mut)">${role==='CEO'?'No CEO account exists yet.':'No '+role.toLowerCase()+' accounts yet. Ask the CEO to add your account in Staff & activity.'}</p><div class="acts"><button class="btn" onclick="showStaffLogin()">Back</button></div>`);return
  }
  setDialog(title,`<p style="color:var(--mut)">${role==='CEO'?'Enter the CEO PIN.':'Choose your '+role.toLowerCase()+' account and enter its PIN.'}</p><label>${role} account<select id="loginUser">${users.map(u=>`<option value="${e(u.id)}">${e(u.name)}</option>`).join('')}</select></label>
- <label style="margin-top:10px">PIN<input id="loginPin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="12" oninput="this.value=normalizePinInput(this.value)" onkeydown="if(event.key==='Enter')loginStaff()"></label><div id="loginError" role="status" style="color:var(--bd);min-height:20px;margin-top:6px"></div>
+ <label style="margin-top:10px">PIN<input id="loginPin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="12" oninput="this.value=normalizePinInput(this.value);if(this.value.length>=4)loginStaff(false)" onkeydown="if(event.key==='Enter')loginStaff()"></label><div id="loginError" role="status" style="color:var(--bd);min-height:20px;margin-top:6px"></div>
  <div class="acts"><button class="btn o" onclick="showStaffLogin()">Back</button><button class="btn o" onclick="showForgotPin()">Forgot PIN?</button><button class="btn" onclick="loginStaff()">Unlock app</button></div>`);
  setTimeout(()=>$('#loginPin')?.focus(),0)
 }
@@ -190,13 +191,27 @@ async function createFirstStaff(){
   try{const salt=randomSalt(),recoveryCode=newManagerRecoveryCode(),recoverySalt=randomSalt(),recoveryHash=await pinDigest(recoveryCode,recoverySalt),u={id:uid(),staffId:newStaffId(),name,role:'CEO',permissions:[...DEFAULT_MANAGER_PERMISSIONS],phone:'',email:'',address:'',hireDate:'',notes:'',photo:'',salt,pinHash:await pinDigest(pin,salt)};S.staff.push(u);S.managerRecovery={salt:recoverySalt,hash:recoveryHash};currentStaff=u;addActivity('CEO account created',name);save();$('#dlg').close();toast('CEO account created');render();showRecoveryCode(recoveryCode,'Save CEO recovery code','app')}
  catch(x){toast('PIN security is unavailable in this browser. Open the desktop app and try again.')}
 }
-async function loginStaff(){
- const u=S.staff.find(x=>x.id===$('#loginUser').value),pin=normalizePinInput($('#loginPin').value);
+let loginBusy=false;
+/* explicit=false is the quiet check made while typing: a correct PIN unlocks at once (so a 4-digit PIN needs no button), a wrong one shows nothing yet. */
+async function loginStaff(explicit=true){
+ const input=$('#loginPin');if(!input||loginBusy)return;
+ const u=S.staff.find(x=>x.id===$('#loginUser').value),pin=normalizePinInput(input.value),err=$('#loginError');
  if(!u||!pin)return;
- if(loginKind&&LOGIN_ROLES[loginKind]!==u.role){$('#loginError').textContent='Use the correct login option for this account.';return}
- try{if(await pinDigest(pin,u.salt)!==u.pinHash){$('#loginError').textContent='The PIN did not match.';return}
+ if(loginKind&&LOGIN_ROLES[loginKind]!==u.role){if(explicit){err.textContent='Use the correct login option for this account.';loginBusy=true;await pinResult(input,false);loginBusy=false}return}
+ loginBusy=true;
+ try{
+   if(await pinDigest(pin,u.salt)!==u.pinHash){
+     if(explicit){err.textContent='The PIN did not match.';await pinResult(input,false)}
+     loginBusy=false;
+     const now=$('#loginPin')?normalizePinInput($('#loginPin').value):'';
+     if(!explicit&&now!==pin&&now.length>=4)loginStaff(false);
+     return
+   }
+   err.textContent='';
+   await pinResult(input,true);
    currentStaff=u;addActivity('Signed in');save();$('#dlg').close();render()
- }catch(x){$('#loginError').textContent='Could not verify the PIN in this browser.'}
+ }catch(x){err.textContent='Could not verify the PIN in this browser.'}
+ loginBusy=false
 }
 function changeMyPin(){
  if(!currentStaff)return;
@@ -228,7 +243,7 @@ function installFeatures(){
    navBar();
    if(tab==='data'&&managerCan('reports'))appendProfitPanel();
  };
- function navBar(){$('#nav').innerHTML=visibleTabs().map(t=>`<button class="${t[0]==tab?'on':''}" onclick="go('${t[0]}')">${t[1]}</button>`).join('')}
+ function navBar(){$('#nav').innerHTML=visibleTabs().map(t=>`<button data-k="${t[0]}" title="${t[1]}" class="${t[0]==tab?'on':''}" onclick="go('${t[0]}')">${t[1]}</button>`).join('')}
  medForm=function(id){
    if(!managerFeatureAllowed('inventory'))return;
    baseMedForm(id);const m=S.meds.find(x=>x.id===id)||{};const acts=$('#dlg').querySelector('.acts');

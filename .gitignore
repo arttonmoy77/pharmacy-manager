@@ -1,25 +1,24 @@
-<<<<<<< HEAD
-.venv/ 
-__pycache__/ 
-*.pyc 
-.env 
-dist/ 
-build/ 
-=======
-# Python / build output
+# Python
 .venv/
 __pycache__/
 *.pyc
+
+# Environment secrets (the .env.example file is committed)
+.env
+.env.*
+!.env.example
+
+# Build output
 build/
 dist/
-*.spec
 
-# Survey: keep raw answers (shop names, notes) on your own PC only
+# Private survey data: raw answers stay on your own PC
 survey/responses.csv
 
-# OS / editor
+# OS and editor
 Thumbs.db
 .DS_Store
 .vscode/
->>>>>>> 71ed07c70dcbd67fee042f18ec6be09a0a0f4e17
-app/ 
+
+# Ignore only the root-level app folder (api/app is tracked)
+/app/

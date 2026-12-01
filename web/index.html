@@ -78,15 +78,125 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 .rc{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
 .rc .item{padding:4px 0}
 @media print{header,#toast,.acts{display:none}}
+
+/* ===== Theme: Glass (liquid-glass teal). Same layout, sizes and top menu as Classic; only the look changes. ===== */
+html:root:root:root[data-look="glass"]{--bg:#091a17;--sf:rgba(150,255,225,.06);--ink:#e6f4f0;--mut:#93b3ab;--ln:rgba(170,255,235,.15);--ac:#6fe0c8;--on:#04211b;--wn:#f0b45a;--bd:#ff8a80;--wb:rgba(240,180,90,.16);--bb:rgba(255,120,110,.17);--gb:rgba(111,224,200,.16);color-scheme:dark}
+html[data-look="glass"] body{background:radial-gradient(900px 520px at 50% 108%,rgba(40,170,140,.30),transparent 65%),radial-gradient(700px 420px at 8% -8%,rgba(30,120,100,.28),transparent 62%),radial-gradient(rgba(190,255,240,.07) 1px,transparent 1.3px) 0 0/5px 5px,linear-gradient(180deg,#0b2420,#071513);background-attachment:fixed;min-height:100vh}
+/* top menu: classic position and text buttons, in a glass bar with a glass pill around the tabs */
+html[data-look="glass"] header{background:rgba(10,32,28,.45);border-bottom:1px solid var(--ln);backdrop-filter:blur(22px) saturate(170%);-webkit-backdrop-filter:blur(22px) saturate(170%);box-shadow:0 10px 30px -18px rgba(0,0,0,.7)}
+html[data-look="glass"] nav{padding:4px;border-radius:999px;border:1px solid rgba(190,255,240,.2);background:linear-gradient(180deg,rgba(190,255,240,.10),rgba(190,255,240,.03));box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 10px 28px -14px rgba(0,0,0,.65);gap:2px}
+html[data-look="glass"] nav button{border-radius:999px;color:var(--ink);opacity:.82;transition:background .15s,opacity .15s}
+html[data-look="glass"] nav button:hover{opacity:1;background:rgba(190,255,240,.09)}
+html[data-look="glass"] nav button.on{opacity:1;color:#fff;background:linear-gradient(180deg,rgba(111,224,200,.34),rgba(111,224,200,.12));box-shadow:inset 0 0 0 1px rgba(150,255,230,.55),inset 0 1px 0 rgba(255,255,255,.25),0 6px 18px -8px rgba(111,224,200,.8)}
+/* glass surfaces */
+html[data-look="glass"] .stat,html[data-look="glass"] .panel{background:linear-gradient(145deg,rgba(190,255,240,.11),rgba(190,255,240,.04));border-color:rgba(190,255,240,.15);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);box-shadow:0 16px 40px -22px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.12)}
+html[data-look="glass"] dialog{background:linear-gradient(145deg,#14352f,#0b221e);border-color:rgba(190,255,240,.2);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:0 30px 80px -20px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.12)}
+html[data-look="glass"] dialog::backdrop{background:rgba(2,12,10,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+html[data-look="glass"] .dialog-footer{background:transparent}
+html[data-look="glass"] .activity-feed h3{background:#102b26}
+html[data-look="glass"] .dialog-close{background:rgba(190,255,240,.1)}
+html[data-look="glass"] input,html[data-look="glass"] select{background:rgba(190,255,240,.07);border-color:rgba(190,255,240,.18)}
+html[data-look="glass"] input:focus-visible,html[data-look="glass"] select:focus-visible{box-shadow:0 0 0 3px rgba(111,224,200,.22)}
+html[data-look="glass"] .pick:hover{background:rgba(190,255,240,.07)}
+html[data-look="glass"] .btn{background:linear-gradient(180deg,#7be8d1,#4fc3ae);border-color:transparent;color:#04211b;box-shadow:0 8px 22px -10px rgba(111,224,200,.9),inset 0 1px 0 rgba(255,255,255,.35)}
+html[data-look="glass"] .btn.o{background:rgba(190,255,240,.08);color:var(--ink);border:1px solid rgba(190,255,240,.22);box-shadow:none}
+html[data-look="glass"] .btn.x{background:none;border:1px solid var(--bd);color:var(--bd);box-shadow:none}
+html[data-look="glass"] .tag{background:rgba(111,224,200,.16);color:#9bf0dc}
+html[data-look="glass"] .tag.w{background:var(--wb);color:var(--wn)}html[data-look="glass"] .tag.d{background:var(--bb);color:var(--bd)}
+html[data-look="glass"] .stat b{color:#fff}
+html[data-look="glass"] .stat.w b{color:var(--wn)}html[data-look="glass"] .stat.d b{color:var(--bd)}
+html[data-look="glass"] #toast{background:rgba(6,24,21,.92);color:#fff;border:1px solid rgba(190,255,240,.2);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+/* language switch (same place as classic) */
+.lang select{width:auto;font-size:13px;font-weight:600;padding:4px 8px;border-radius:8px;border:1px solid var(--ln);background:var(--sf);color:var(--mut);cursor:pointer}
+html[data-look="glass"] .lang{padding:4px;border-radius:999px;border:1px solid rgba(190,255,240,.2);background:rgba(190,255,240,.07);align-items:center;gap:4px}
+html[data-look="glass"] .lang button,html[data-look="glass"] .lang select{border-radius:999px;border-color:transparent}
+html[data-look="glass"] .lang select{background:rgba(190,255,240,.1);color:var(--ink);padding:4px 10px}
+html[data-look="glass"] .lang button.on{background:rgba(111,224,200,.22);color:#fff;box-shadow:inset 0 0 0 1px rgba(150,255,230,.5)}
+html[data-look="glass"] #themeBtn{border-radius:999px;border:1px solid rgba(190,255,240,.2);background:rgba(190,255,240,.1);color:var(--ink)}
+/* ===== Glass, day mode (white). Applies only to Glass with Day mode chosen; Classic and Glass night are untouched. ===== */
+html:root:root:root[data-look="glass"][data-theme="light"]{--bg:#f3f9f7;--sf:rgba(255,255,255,.62);--ink:#10231f;--mut:#51675f;--ln:rgba(15,107,92,.16);--ac:#0f6b5c;--on:#fff;--wn:#a55f00;--bd:#b3261e;--wb:rgba(210,140,30,.16);--bb:rgba(205,60,50,.12);--gb:rgba(15,107,92,.10);color-scheme:light}
+html[data-look="glass"][data-theme="light"] body{background:radial-gradient(900px 520px at 50% 108%,rgba(60,200,170,.28),transparent 65%),radial-gradient(700px 420px at 8% -8%,rgba(120,220,200,.35),transparent 62%),radial-gradient(600px 400px at 100% 30%,rgba(150,200,255,.22),transparent 65%),radial-gradient(rgba(15,107,92,.06) 1px,transparent 1.3px) 0 0/5px 5px,linear-gradient(180deg,#ffffff,#eaf6f2);background-attachment:fixed;min-height:100vh}
+html[data-look="glass"][data-theme="light"] header{background:rgba(255,255,255,.6);box-shadow:0 10px 30px -20px rgba(15,60,50,.35)}
+html[data-look="glass"][data-theme="light"] nav{border-color:rgba(15,107,92,.16);background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,.45));box-shadow:inset 0 1px 0 #fff,0 10px 26px -16px rgba(15,60,50,.35)}
+html[data-look="glass"][data-theme="light"] nav button:hover{background:rgba(15,107,92,.07)}
+html[data-look="glass"][data-theme="light"] nav button.on{color:#0a4f43;background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(190,240,228,.7));box-shadow:inset 0 0 0 1px rgba(15,107,92,.35),inset 0 1px 0 #fff,0 6px 16px -8px rgba(15,107,92,.5)}
+html[data-look="glass"][data-theme="light"] .stat,html[data-look="glass"][data-theme="light"] .panel{background:linear-gradient(145deg,rgba(255,255,255,.82),rgba(255,255,255,.48));border-color:rgba(15,107,92,.14);box-shadow:0 16px 36px -24px rgba(15,60,50,.4),inset 0 1px 0 #fff}
+html[data-look="glass"][data-theme="light"] dialog{background:linear-gradient(145deg,#ffffff,#eef8f5);border-color:rgba(15,107,92,.18);box-shadow:0 30px 70px -24px rgba(15,60,50,.45),inset 0 1px 0 #fff}
+html[data-look="glass"][data-theme="light"] dialog::backdrop{background:rgba(20,50,44,.28)}
+html[data-look="glass"][data-theme="light"] .activity-feed h3{background:#f4faf8}
+html[data-look="glass"][data-theme="light"] .dialog-close{background:rgba(15,107,92,.08)}
+html[data-look="glass"][data-theme="light"] input,html[data-look="glass"][data-theme="light"] select{background:rgba(255,255,255,.75);border-color:rgba(15,107,92,.2)}
+html[data-look="glass"][data-theme="light"] input:focus-visible,html[data-look="glass"][data-theme="light"] select:focus-visible{box-shadow:0 0 0 3px rgba(15,107,92,.2)}
+html[data-look="glass"][data-theme="light"] .pick:hover{background:rgba(15,107,92,.06)}
+html[data-look="glass"][data-theme="light"] .btn{background:linear-gradient(180deg,#1b8f7b,#0f6b5c);color:#fff;box-shadow:0 8px 20px -10px rgba(15,107,92,.8),inset 0 1px 0 rgba(255,255,255,.3)}
+html[data-look="glass"][data-theme="light"] .btn.o{background:rgba(255,255,255,.7);color:var(--ac);border:1px solid rgba(15,107,92,.3);box-shadow:none}
+html[data-look="glass"][data-theme="light"] .btn.x{background:none;border:1px solid var(--bd);color:var(--bd);box-shadow:none}
+html[data-look="glass"][data-theme="light"] .tag{background:rgba(15,107,92,.12);color:#0a5a4c}
+html[data-look="glass"][data-theme="light"] .tag.w{background:var(--wb);color:var(--wn)}html[data-look="glass"][data-theme="light"] .tag.d{background:var(--bb);color:var(--bd)}
+html[data-look="glass"][data-theme="light"] .stat b{color:var(--ink)}
+html[data-look="glass"][data-theme="light"] #toast{background:rgba(16,35,31,.92);color:#fff;border-color:rgba(255,255,255,.2)}
+html[data-look="glass"][data-theme="light"] .lang{border-color:rgba(15,107,92,.2);background:rgba(255,255,255,.6)}
+html[data-look="glass"][data-theme="light"] .lang select{background:rgba(255,255,255,.8);color:var(--ink)}
+html[data-look="glass"][data-theme="light"] .lang button.on{background:rgba(15,107,92,.14);color:#0a4f43;box-shadow:inset 0 0 0 1px rgba(15,107,92,.4)}
+html[data-look="glass"][data-theme="light"] #themeBtn{background:rgba(255,255,255,.8);border-color:rgba(15,107,92,.2);color:var(--ink)}
+/* receipts and reports must stay readable on paper */
+@media print{html:root:root:root[data-look="glass"]{--bg:#fff;--sf:#fff;--ink:#000;--mut:#444;--ln:#ccc;--ac:#0f6b5c;--gb:#dff0ea}
+html[data-look="glass"] body{background:#fff}
+html[data-look="glass"] .stat,html[data-look="glass"] .panel,html[data-look="glass"] dialog{background:#fff;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+html[data-look="glass"] .stat b{color:#000}}
+@media print{html[data-look="glass"][data-theme="light"] body{background:#fff}
+html[data-look="glass"][data-theme="light"] .stat,html[data-look="glass"][data-theme="light"] .panel,html[data-look="glass"][data-theme="light"] dialog{background:#fff;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+html[data-look="glass"][data-theme="light"] .stat b{color:#000}}
+/* ===== Glass: pure white day background ===== */
+html:root:root:root[data-look="glass"][data-theme="light"]{--bg:#fff}
+html[data-look="glass"][data-theme="light"] body{background:#fff}
+html[data-look="glass"][data-theme="light"] header{background:rgba(255,255,255,.9);box-shadow:0 8px 24px -20px rgba(15,60,50,.35)}
+html[data-look="glass"][data-theme="light"] .stat,html[data-look="glass"][data-theme="light"] .panel{background:linear-gradient(145deg,#fff,rgba(238,248,245,.7));border-color:rgba(15,107,92,.16);box-shadow:0 14px 34px -22px rgba(15,60,50,.35),0 1px 0 rgba(15,107,92,.04)}
+html[data-look="glass"][data-theme="light"] .activity-feed h3{background:#fff}
+/* ===== Glass: every action button uses the deep-teal button (dashboard keeps its own look; red Delete stays red) ===== */
+html[data-look="glass"]:not([data-tab="dash"]) #app .btn:not(.x),html[data-look="glass"] #dlg .btn:not(.x){background:linear-gradient(180deg,#1b8f7b,#0f6b5c);color:#fff;border:1px solid transparent;box-shadow:0 8px 20px -10px rgba(15,107,92,.85),inset 0 1px 0 rgba(255,255,255,.3)}
+/* ===== Glass: light up and grow on hover ===== */
+html[data-look="glass"] .stat,html[data-look="glass"] .panel,html[data-look="glass"] .btn,html[data-look="glass"] nav button,html[data-look="glass"] .lang button,html[data-look="glass"] #themeBtn{transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s,border-color .22s,background .22s,filter .22s}
+@media (hover:hover){
+html[data-look="glass"] .stat:hover,html[data-look="glass"] .panel:hover{border-color:rgba(150,255,230,.6);background:radial-gradient(300px circle at var(--mx,50%) var(--my,50%),rgba(150,255,230,.24),transparent 70%),linear-gradient(145deg,rgba(190,255,240,.16),rgba(190,255,240,.06));box-shadow:0 0 0 1px rgba(150,255,230,.35),0 0 36px -4px rgba(111,224,200,.5),0 24px 50px -22px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.2)}
+html[data-look="glass"][data-theme="light"] .stat:hover,html[data-look="glass"][data-theme="light"] .panel:hover{border-color:rgba(15,107,92,.5);background:radial-gradient(300px circle at var(--mx,50%) var(--my,50%),rgba(40,190,160,.20),transparent 70%),linear-gradient(145deg,#fff,rgba(226,246,240,.85));box-shadow:0 0 0 1px rgba(15,107,92,.28),0 0 34px -6px rgba(15,140,115,.45),0 22px 44px -22px rgba(15,60,50,.4),inset 0 1px 0 #fff}
+html[data-look="glass"] .btn:not(:disabled):hover,html[data-look="glass"] nav button:hover,html[data-look="glass"] .lang button:hover,html[data-look="glass"] #themeBtn:hover{filter:brightness(1.12) saturate(1.1)}
+html[data-look="glass"] .btn:not(:disabled):hover{box-shadow:0 0 0 1px rgba(150,255,230,.55),0 0 26px 2px rgba(111,224,200,.65),0 10px 22px -10px rgba(0,0,0,.5)!important}
+html[data-look="glass"][data-theme="light"] .btn:not(:disabled):hover{box-shadow:0 0 0 1px rgba(15,107,92,.4),0 0 24px 2px rgba(20,150,125,.55),0 10px 22px -10px rgba(15,60,50,.5)!important}
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+html[data-look="glass"] .stat:hover,html[data-look="glass"] .panel:hover{transform:scale(1.02)}
+html[data-look="glass"] .btn:not(:disabled):hover{transform:translateY(-1px) scale(1.07)}
+html[data-look="glass"] nav button:hover,html[data-look="glass"] .lang button:hover,html[data-look="glass"] #themeBtn:hover{transform:scale(1.06)}
+html[data-look="glass"] .btn:not(:disabled):active{transform:scale(.97)}
+}
+/* ===== PIN boxes (Classic and Glass) ===== */
+.pinwrap{position:relative;min-height:54px;margin-top:4px}
+.pinrow{display:flex;justify-content:center;gap:8px}
+.pinrow>span{flex:1 1 0;min-width:0;max-width:56px;height:54px;display:grid;place-items:center;border:1.5px solid var(--ln);border-radius:12px;background:var(--bg);color:var(--ink);font-size:26px;line-height:1;font-weight:700;transition:border-color .15s,box-shadow .15s,background .15s}
+.pinrow>span.f{border-color:var(--ac);background:var(--gb)}
+.pinrow>span.a{border-color:var(--ac);box-shadow:0 0 0 3px var(--gb)}
+.pinwrap .pinreal{position:absolute;inset:0;width:100%;height:100%;margin:0!important;padding:0;border:0;opacity:0;font-size:16px;cursor:text;z-index:2}
+.pinwrap.pin-busy .pinreal{pointer-events:none}
+.pinrow.collapse>span{animation:pinsq .5s cubic-bezier(.6,0,.4,1) forwards}
+@keyframes pinsq{0%{transform:none;opacity:1}100%{transform:translateX(var(--dx,0)) scaleX(0);opacity:0}}
+.pinres{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;display:grid;place-items:center;border-radius:12px;font-size:26px;line-height:1;z-index:3;animation:pinpop .35s .3s cubic-bezier(.2,1.5,.4,1) both}
+.pinres.ok{background:var(--gb);border:2px solid var(--ac)}
+.pinres.bad{background:#d92d20;border:2px solid #b42318;color:#fff;font-weight:700;animation:pinpop .35s .3s cubic-bezier(.2,1.5,.4,1) both,pinshake .4s .72s}
+@keyframes pinpop{0%{transform:scale(0);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes pinshake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+@media (prefers-reduced-motion:reduce){.pinrow.collapse>span,.pinres{animation-duration:.01s;animation-delay:0s}}
 </style></head>
 <body>
 <header><div class="bar"><div class="logo"><i></i>Pharmacy Manager</div>
-<nav id="nav"></nav><div class="lang" role="group" aria-label="Language"><button type="button" id="themeBtn" onclick="toggleTheme()">Day mode</button><button type="button" data-lang="en" onclick="setLanguage('en')">EN</button><button type="button" data-lang="bn" onclick="setLanguage('bn')">বাংলা</button></div></div></header>
+<nav id="nav"></nav><div class="lang" role="group" aria-label="Language"><select id="lookSel" aria-label="Theme" onchange="setLook(this.value)"><option value="classic">Classic</option><option value="glass">Glass</option></select><button type="button" id="themeBtn" onclick="toggleTheme()">Day mode</button><button type="button" data-lang="en" onclick="setLanguage('en')">EN</button><button type="button" data-lang="bn" onclick="setLanguage('bn')">বাংলা</button></div></div></header>
 <main id="app"></main>
 <dialog id="dlg"></dialog>
 <div id="toast" role="status"></div>
 <script src="features.js"></script>
+<script src="ux.js"></script>
 <script src="expenses.js"></script>
+<script src="import.js"></script>
 <script src="i18n.js"></script>
 <script>
 const KEY='pharmacy-manager-v1';
@@ -126,7 +236,7 @@ function toast(t){const x=$('#toast');x.textContent=t;x.classList.add('on');clea
 const TABS=[['dash','Dashboard'],['inv','Inventory'],['sell','New sale'],['hist','Sales history'],['data','Reports & backup']];
 function go(t){tab=t;render()}
 function render(){
- $('#nav').innerHTML=TABS.map(t=>`<button class="${t[0]==tab?'on':''}" onclick="go('${t[0]}')">${t[1]}</button>`).join('');
+ $('#nav').innerHTML=TABS.map(t=>`<button data-k="${t[0]}" title="${t[1]}" class="${t[0]==tab?'on':''}" onclick="go('${t[0]}')">${t[1]}</button>`).join('');
  ({dash:dash,inv:inv,sell:sell,hist:hist,data:dataTools})[tab]()}
 /* Data tools: exports use browser APIs; backups remain portable JSON. */
 function csvCell(v){return '"'+String(v==null?'':v).replace(/"/g,'""')+'"'}
@@ -146,7 +256,7 @@ function restoreBackup(input){
  const file=input.files&&input.files[0];if(!file)return;
  const reader=new FileReader();reader.onload=()=>{try{const x=JSON.parse(reader.result);if(!x||!Array.isArray(x.meds)||!Array.isArray(x.sales)||!x.meds.every(m=>m&&typeof m==='object'&&typeof m.name==='string'&&Number.isFinite(+m.qty))||!x.sales.every(s=>s&&typeof s==='object'&&Array.isArray(s.items)&&Number.isFinite(+s.total)))throw Error('shape');
    if(!confirm(i18nText('Replace current medicines and sales with the selected backup? Export a backup first if you may need the current data.')))return;
-   S={...S,meds:x.meds,sales:x.sales,staff:Array.isArray(x.staff)?x.staff:S.staff,movements:Array.isArray(x.movements)?x.movements:S.movements,purchases:Array.isArray(x.purchases)?x.purchases:S.purchases,activity:Array.isArray(x.activity)?x.activity:S.activity,expenses:Array.isArray(x.expenses)?x.expenses:S.expenses};currentStaff=null;save();toast('Backup restored');showStaffLogin()
+   S={...S,meds:x.meds,sales:x.sales,staff:Array.isArray(x.staff)?x.staff:S.staff,movements:Array.isArray(x.movements)?x.movements:S.movements,purchases:Array.isArray(x.purchases)?x.purchases:S.purchases,activity:Array.isArray(x.activity)?x.activity:S.activity,expenses:Array.isArray(x.expenses)?x.expenses:S.expenses,catalog:Array.isArray(x.catalog)?x.catalog:S.catalog};currentStaff=null;save();toast('Backup restored');showStaffLogin()
   }catch(err){toast('That file is not a valid Pharmacy Manager backup.')}finally{input.value=''}};reader.readAsText(file)
 }
 function dataTools(){
@@ -175,9 +285,9 @@ function dash(){
 function inv(){
  $('#app').innerHTML=`<h2>Inventory</h2><div class="tools"><input id="q" placeholder="Search name, generic or supplier" value="${e(q)}" oninput="q=this.value;invRows()">
  <select onchange="flt=this.value;invRows()"><option value="all">All items</option><option value="low">Low or out of stock</option><option value="exp">Expired or expiring</option></select>
- <button class="btn" onclick="medForm()">Add medicine</button></div>
+ <button class="btn" onclick="medForm()">Add medicine</button><button class="btn o" onclick="importDialog()">Import Excel</button></div>
  <div class="panel tw"><table><thead><tr><th>Medicine</th><th>Batch / expiry</th><th class="r">Stock</th><th class="r">Price</th><th>Status</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>`;
- document.querySelector('select').value=flt;invRows()}
+ document.querySelector('#app select').value=flt;invRows()}
 function invRows(){
  const k=q.toLowerCase();
  const L=S.meds.filter(m=>(m.name+m.generic+m.supplier+(m.barcode||'')).toLowerCase().includes(k)&&(flt=='all'||(flt=='low'&&m.qty<=m.min)||(flt=='exp'&&days(m.exp)<=60)));
@@ -186,7 +296,7 @@ function invRows(){
 function medForm(id){
  const m=S.meds.find(x=>x.id==id)||{name:'',generic:'',form:'Tablet',supplier:'',batch:'',exp:addDays(365),qty:0,min:20,price:0};
  const f=(k,l,t='text')=>`<label>${l}<input id="f_${k}" type="${t}" value="${e(m[k])}" ${t=='number'?'min="0" step="any"':''}></label>`;
- $('#dlg').innerHTML=`<h3>${id?'Edit medicine':'Add medicine'}</h3><div class="row">${f('name','Brand name')}${f('generic','Generic name')}</div>
+ $('#dlg').innerHTML=`<h3>${id?'Edit medicine':'Add medicine'}</h3>${id?'':catalogSearchRow()}<div class="row">${f('name','Brand name')}${f('generic','Generic name')}</div>
  <div class="row">${f('form','Form (tablet, syrup…)')}${f('supplier','Supplier')}</div>
  <div class="row">${f('batch','Batch no.')}${f('exp','Expiry date','date')}</div>
  <div class="row">${f('qty','Quantity','number')}${f('min','Reorder level','number')}</div>
