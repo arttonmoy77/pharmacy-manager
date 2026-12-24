@@ -1,0 +1,24 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Environment secrets (the .env.example file is committed)
+.env
+.env.*
+!.env.example
+
+# Build output
+build/
+dist/
+
+# Private survey data: raw answers stay on your own PC
+survey/responses.csv
+
+# OS and editor
+Thumbs.db
+.DS_Store
+.vscode/
+
+# Ignore only the root-level app folder (api/app is tracked)
+/app/

@@ -1,1 +1,3 @@
-matplotlib
+eel
+pyinstaller
+openpyxl

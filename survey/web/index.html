@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pharmacy Manager</title>
+<link rel="icon" href="favicon.ico">
+<script src="/eel.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f6f4;--sf:#fff;--ink:#1b2826;--mut:#5f6f6c;--ln:#dbe3df;--ac:#0f6b5c;--on:#fff;--wn:#a55f00;--bd:#b3261e;--wb:#fdf0d9;--bb:#fbe3e0;--gb:#dff0ea;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121917;--sf:#1a2421;--ink:#e6efec;--mut:#98aaa5;--ln:#2b3935;--ac:#4fc3ae;--on:#08201b;--wn:#f0b45a;--bd:#ff8a80;--wb:#33270f;--bb:#3a1b18;--gb:#17332d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121917;--sf:#1a2421;--ink:#e6efec;--mut:#98aaa5;--ln:#2b3935;--ac:#4fc3ae;--on:#08201b;--wn:#f0b45a;--bd:#ff8a80;--wb:#33270f;--bb:#3a1b18;--gb:#17332d;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+html[lang="bn"] body{font-family:"Nirmala UI","Vrinda","Shonar Bangla","Noto Sans Bengali",system-ui,sans-serif}
+.lang{display:flex;gap:6px;margin-left:auto}
+.lang button{font:inherit;font-size:13px;font-weight:600;padding:4px 10px;border-radius:8px;border:1px solid var(--ln);background:none;color:var(--mut);cursor:pointer}
+.lang button.on{border-color:var(--ac);background:var(--gb);color:var(--ac)}
+header{background:var(--sf);border-bottom:1px solid var(--ln);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+.bar{max-width:1100px;margin:auto;display:flex;align-items:center;gap:20px;padding:10px 16px;flex-wrap:wrap}
+.logo{font-weight:700;font-size:18px;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+.logo i{width:22px;height:22px;border-radius:50%;background:linear-gradient(90deg,var(--ac) 50%,var(--wn) 50%);display:inline-block;transform:rotate(-35deg)}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav button{border:0;background:none;color:var(--mut);font:inherit;font-weight:500;padding:8px 12px;border-radius:8px;cursor:pointer;white-space:nowrap}
+nav button.on{background:var(--gb);color:var(--ac);font-weight:600}
+main{max-width:1100px;margin:auto;padding:18px 16px 60px}
+h2{font-size:20px;margin:0 0 14px;letter-spacing:-.01em}
+h3{font-size:15px;margin:0 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:18px}
+.stat{background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:14px}
+.stat b{display:block;font-size:26px;font-weight:700;letter-spacing:-.02em}
+.stat span{color:var(--mut);font-size:13px}
+.stat.w b{color:var(--wn)}.stat.d b{color:var(--bd)}
+.panel{background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:14px;margin-bottom:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sell{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;align-items:start}
+@media(max-width:760px){.two,.sell{grid-template-columns:1fr}}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:560px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--ln);vertical-align:middle}
+th{font-size:13px;color:var(--mut);font-weight:600}
+td small{display:block;color:var(--mut);font-size:12.5px}
+.r{text-align:right}
+input,select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--ln);border-radius:8px;padding:8px 10px;width:100%}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+label{display:block;font-size:13px;color:var(--mut);font-weight:500}
+label input,label select{margin-top:4px;color:var(--ink)}
+.tools{display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.tools input{flex:1;min-width:180px}.tools select{width:auto}
+.btn{font:inherit;font-weight:600;border-radius:8px;border:1px solid var(--ac);background:var(--ac);color:var(--on);padding:8px 14px;cursor:pointer}
+.btn.o{background:none;color:var(--ac)}
+.btn.s{padding:4px 9px;font-size:13px}
+.btn.x{border-color:var(--bd);color:var(--bd);background:none}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--gb);color:var(--ac)}
+.tag.w{background:var(--wb);color:var(--wn)}.tag.d{background:var(--bb);color:var(--bd)}
+.item{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--ln)}
+.item:last-child{border:0}
+.item small{color:var(--mut);display:block;font-size:12.5px}
+.pick{cursor:pointer}.pick:hover{background:var(--bg)}
+.empty{color:var(--mut);padding:14px 0}
+.qty{width:64px;padding:5px 8px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.tot{display:flex;justify-content:space-between;font-size:18px;font-weight:700;padding:10px 0}
+dialog{display:flex;flex-direction:column;border:1px solid var(--ln);border-radius:12px;background:var(--sf);color:var(--ink);width:min(520px,94vw);max-height:90vh;overflow:hidden;padding:18px}
+dialog:not([open]){display:none}
+.dialog-scroll > h3:first-child,.dialog-scroll > .rc h3:first-child{padding-right:34px}
+.dialog-close{position:absolute;top:7px;right:8px;z-index:2;width:32px;height:32px;border:0;border-radius:8px;background:var(--bg);color:var(--ink);font:700 22px/1 system-ui;cursor:pointer}
+.dialog-close:hover{background:var(--gb);color:var(--ac)}
+.dialog-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+.dialog-footer{flex:none;margin-top:0;padding-top:12px;border-top:1px solid var(--ln);background:var(--sf)}
+.activity-feed{max-height:360px;overflow-y:auto;overscroll-behavior:contain}
+.activity-feed h3{position:sticky;top:0;z-index:1;background:var(--sf);padding:4px 0 8px}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+.acts{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
+#toast.on{opacity:1}
+.rc{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.rc .item{padding:4px 0}
+@media print{header,#toast,.acts{display:none}}
+
+/* ===== Theme: Glass (liquid-glass teal). Same layout, sizes and top menu as Classic; only the look changes. ===== */
+html:root:root:root[data-look="glass"]{--bg:#091a17;--sf:rgba(150,255,225,.06);--ink:#e6f4f0;--mut:#93b3ab;--ln:rgba(170,255,235,.15);--ac:#6fe0c8;--on:#04211b;--wn:#f0b45a;--bd:#ff8a80;--wb:rgba(240,180,90,.16);--bb:rgba(255,120,110,.17);--gb:rgba(111,224,200,.16);color-scheme:dark}
+html[data-look="glass"] body{background:radial-gradient(900px 520px at 50% 108%,rgba(40,170,140,.30),transparent 65%),radial-gradient(700px 420px at 8% -8%,rgba(30,120,100,.28),transparent 62%),radial-gradient(rgba(190,255,240,.07) 1px,transparent 1.3px) 0 0/5px 5px,linear-gradient(180deg,#0b2420,#071513);background-attachment:fixed;min-height:100vh}
+/* top menu: classic position and text buttons, in a glass bar with a glass pill around the tabs */
+html[data-look="glass"] header{background:rgba(10,32,28,.45);border-bottom:1px solid var(--ln);backdrop-filter:blur(22px) saturate(170%);-webkit-backdrop-filter:blur(22px) saturate(170%);box-shadow:0 10px 30px -18px rgba(0,0,0,.7)}
+html[data-look="glass"] nav{padding:4px;border-radius:999px;border:1px solid rgba(190,255,240,.2);background:linear-gradient(180deg,rgba(190,255,240,.10),rgba(190,255,240,.03));box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 10px 28px -14px rgba(0,0,0,.65);gap:2px}
+html[data-look="glass"] nav button{border-radius:999px;color:var(--ink);opacity:.82;transition:background .15s,opacity .15s}
+html[data-look="glass"] nav button:hover{opacity:1;background:rgba(190,255,240,.09)}
+html[data-look="glass"] nav button.on{opacity:1;color:#fff;background:linear-gradient(180deg,rgba(111,224,200,.34),rgba(111,224,200,.12));box-shadow:inset 0 0 0 1px rgba(150,255,230,.55),inset 0 1px 0 rgba(255,255,255,.25),0 6px 18px -8px rgba(111,224,200,.8)}
+/* glass surfaces */
+html[data-look="glass"] .stat,html[data-look="glass"] .panel{background:linear-gradient(145deg,rgba(190,255,240,.11),rgba(190,255,240,.04));border-color:rgba(190,255,240,.15);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);box-shadow:0 16px 40px -22px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.12)}
+html[data-look="glass"] dialog{background:linear-gradient(145deg,#14352f,#0b221e);border-color:rgba(190,255,240,.2);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:0 30px 80px -20px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.12)}
+html[data-look="glass"] dialog::backdrop{background:rgba(2,12,10,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+html[data-look="glass"] .dialog-footer{background:transparent}
+html[data-look="glass"] .activity-feed h3{background:#102b26}
+html[data-look="glass"] .dialog-close{background:rgba(190,255,240,.1)}
+html[data-look="glass"] input,html[data-look="glass"] select{background:rgba(190,255,240,.07);border-color:rgba(190,255,240,.18)}
+html[data-look="glass"] input:focus-visible,html[data-look="glass"] select:focus-visible{box-shadow:0 0 0 3px rgba(111,224,200,.22)}
+html[data-look="glass"] .pick:hover{background:rgba(190,255,240,.07)}
+html[data-look="glass"] .btn{background:linear-gradient(180deg,#7be8d1,#4fc3ae);border-color:transparent;color:#04211b;box-shadow:0 8px 22px -10px rgba(111,224,200,.9),inset 0 1px 0 rgba(255,255,255,.35)}
+html[data-look="glass"] .btn.o{background:rgba(190,255,240,.08);color:var(--ink);border:1px solid rgba(190,255,240,.22);box-shadow:none}
+html[data-look="glass"] .btn.x{background:none;border:1px solid var(--bd);color:var(--bd);box-shadow:none}
+html[data-look="glass"] .tag{background:rgba(111,224,200,.16);color:#9bf0dc}
+html[data-look="glass"] .tag.w{background:var(--wb);color:var(--wn)}html[data-look="glass"] .tag.d{background:var(--bb);color:var(--bd)}
+html[data-look="glass"] .stat b{color:#fff}
+html[data-look="glass"] .stat.w b{color:var(--wn)}html[data-look="glass"] .stat.d b{color:var(--bd)}
+html[data-look="glass"] #toast{background:rgba(6,24,21,.92);color:#fff;border:1px solid rgba(190,255,240,.2);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+/* language switch (same place as classic) */
+.lang select{width:auto;font-size:13px;font-weight:600;padding:4px 8px;border-radius:8px;border:1px solid var(--ln);background:var(--sf);color:var(--mut);cursor:pointer}
+html[data-look="glass"] .lang{padding:4px;border-radius:999px;border:1px solid rgba(190,255,240,.2);background:rgba(190,255,240,.07);align-items:center;gap:4px}
+html[data-look="glass"] .lang button,html[data-look="glass"] .lang select{border-radius:999px;border-color:transparent}
+html[data-look="glass"] .lang select{background:rgba(190,255,240,.1);color:var(--ink);padding:4px 10px}
+html[data-look="glass"] .lang button.on{background:rgba(111,224,200,.22);color:#fff;box-shadow:inset 0 0 0 1px rgba(150,255,230,.5)}
+html[data-look="glass"] #themeBtn{border-radius:999px;border:1px solid rgba(190,255,240,.2);background:rgba(190,255,240,.1);color:var(--ink)}
+/* ===== Glass, day mode (white). Applies only to Glass with Day mode chosen; Classic and Glass night are untouched. ===== */
+html:root:root:root[data-look="glass"][data-theme="light"]{--bg:#f3f9f7;--sf:rgba(255,255,255,.62);--ink:#10231f;--mut:#51675f;--ln:rgba(15,107,92,.16);--ac:#0f6b5c;--on:#fff;--wn:#a55f00;--bd:#b3261e;--wb:rgba(210,140,30,.16);--bb:rgba(205,60,50,.12);--gb:rgba(15,107,92,.10);color-scheme:light}
+html[data-look="glass"][data-theme="light"] body{background:radial-gradient(900px 520px at 50% 108%,rgba(60,200,170,.28),transparent 65%),radial-gradient(700px 420px at 8% -8%,rgba(120,220,200,.35),transparent 62%),radial-gradient(600px 400px at 100% 30%,rgba(150,200,255,.22),transparent 65%),radial-gradient(rgba(15,107,92,.06) 1px,transparent 1.3px) 0 0/5px 5px,linear-gradient(180deg,#ffffff,#eaf6f2);background-attachment:fixed;min-height:100vh}
+html[data-look="glass"][data-theme="light"] header{background:rgba(255,255,255,.6);box-shadow:0 10px 30px -20px rgba(15,60,50,.35)}
+html[data-look="glass"][data-theme="light"] nav{border-color:rgba(15,107,92,.16);background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,.45));box-shadow:inset 0 1px 0 #fff,0 10px 26px -16px rgba(15,60,50,.35)}
+html[data-look="glass"][data-theme="light"] nav button:hover{background:rgba(15,107,92,.07)}
+html[data-look="glass"][data-theme="light"] nav button.on{color:#0a4f43;background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(190,240,228,.7));box-shadow:inset 0 0 0 1px rgba(15,107,92,.35),inset 0 1px 0 #fff,0 6px 16px -8px rgba(15,107,92,.5)}
+html[data-look="glass"][data-theme="light"] .stat,html[data-look="glass"][data-theme="light"] .panel{background:linear-gradient(145deg,rgba(255,255,255,.82),rgba(255,255,255,.48));border-color:rgba(15,107,92,.14);box-shadow:0 16px 36px -24px rgba(15,60,50,.4),inset 0 1px 0 #fff}
+html[data-look="glass"][data-theme="light"] dialog{background:linear-gradient(145deg,#ffffff,#eef8f5);border-color:rgba(15,107,92,.18);box-shadow:0 30px 70px -24px rgba(15,60,50,.45),inset 0 1px 0 #fff}
+html[data-look="glass"][data-theme="light"] dialog::backdrop{background:rgba(20,50,44,.28)}
+html[data-look="glass"][data-theme="light"] .activity-feed h3{background:#f4faf8}
+html[data-look="glass"][data-theme="light"] .dialog-close{background:rgba(15,107,92,.08)}
+html[data-look="glass"][data-theme="light"] input,html[data-look="glass"][data-theme="light"] select{background:rgba(255,255,255,.75);border-color:rgba(15,107,92,.2)}
+html[data-look="glass"][data-theme="light"] input:focus-visible,html[data-look="glass"][data-theme="light"] select:focus-visible{box-shadow:0 0 0 3px rgba(15,107,92,.2)}
+html[data-look="glass"][data-theme="light"] .pick:hover{background:rgba(15,107,92,.06)}
+html[data-look="glass"][data-theme="light"] .btn{background:linear-gradient(180deg,#1b8f7b,#0f6b5c);color:#fff;box-shadow:0 8px 20px -10px rgba(15,107,92,.8),inset 0 1px 0 rgba(255,255,255,.3)}
+html[data-look="glass"][data-theme="light"] .btn.o{background:rgba(255,255,255,.7);color:var(--ac);border:1px solid rgba(15,107,92,.3);box-shadow:none}
+html[data-look="glass"][data-theme="light"] .btn.x{background:none;border:1px solid var(--bd);color:var(--bd);box-shadow:none}
+html[data-look="glass"][data-theme="light"] .tag{background:rgba(15,107,92,.12);color:#0a5a4c}
+html[data-look="glass"][data-theme="light"] .tag.w{background:var(--wb);color:var(--wn)}html[data-look="glass"][data-theme="light"] .tag.d{background:var(--bb);color:var(--bd)}
+html[data-look="glass"][data-theme="light"] .stat b{color:var(--ink)}
+html[data-look="glass"][data-theme="light"] #toast{background:rgba(16,35,31,.92);color:#fff;border-color:rgba(255,255,255,.2)}
+html[data-look="glass"][data-theme="light"] .lang{border-color:rgba(15,107,92,.2);background:rgba(255,255,255,.6)}
+html[data-look="glass"][data-theme="light"] .lang select{background:rgba(255,255,255,.8);color:var(--ink)}
+html[data-look="glass"][data-theme="light"] .lang button.on{background:rgba(15,107,92,.14);color:#0a4f43;box-shadow:inset 0 0 0 1px rgba(15,107,92,.4)}
+html[data-look="glass"][data-theme="light"] #themeBtn{background:rgba(255,255,255,.8);border-color:rgba(15,107,92,.2);color:var(--ink)}
+/* receipts and reports must stay readable on paper */
+@media print{html:root:root:root[data-look="glass"]{--bg:#fff;--sf:#fff;--ink:#000;--mut:#444;--ln:#ccc;--ac:#0f6b5c;--gb:#dff0ea}
+html[data-look="glass"] body{background:#fff}
+html[data-look="glass"] .stat,html[data-look="glass"] .panel,html[data-look="glass"] dialog{background:#fff;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+html[data-look="glass"] .stat b{color:#000}}
+@media print{html[data-look="glass"][data-theme="light"] body{background:#fff}
+html[data-look="glass"][data-theme="light"] .stat,html[data-look="glass"][data-theme="light"] .panel,html[data-look="glass"][data-theme="light"] dialog{background:#fff;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+html[data-look="glass"][data-theme="light"] .stat b{color:#000}}
+/* ===== Glass: pure white day background ===== */
+html:root:root:root[data-look="glass"][data-theme="light"]{--bg:#fff}
+html[data-look="glass"][data-theme="light"] body{background:#fff}
+html[data-look="glass"][data-theme="light"] header{background:rgba(255,255,255,.9);box-shadow:0 8px 24px -20px rgba(15,60,50,.35)}
+html[data-look="glass"][data-theme="light"] .stat,html[data-look="glass"][data-theme="light"] .panel{background:linear-gradient(145deg,#fff,rgba(238,248,245,.7));border-color:rgba(15,107,92,.16);box-shadow:0 14px 34px -22px rgba(15,60,50,.35),0 1px 0 rgba(15,107,92,.04)}
+html[data-look="glass"][data-theme="light"] .activity-feed h3{background:#fff}
+/* ===== Glass: every action button uses the deep-teal button (dashboard keeps its own look; red Delete stays red) ===== */
+html[data-look="glass"]:not([data-tab="dash"]) #app .btn:not(.x),html[data-look="glass"] #dlg .btn:not(.x){background:linear-gradient(180deg,#1b8f7b,#0f6b5c);color:#fff;border:1px solid transparent;box-shadow:0 8px 20px -10px rgba(15,107,92,.85),inset 0 1px 0 rgba(255,255,255,.3)}
+/* ===== Glass: light up and grow on hover ===== */
+html[data-look="glass"] .stat,html[data-look="glass"] .panel,html[data-look="glass"] .btn,html[data-look="glass"] nav button,html[data-look="glass"] .lang button,html[data-look="glass"] #themeBtn{transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s,border-color .22s,background .22s,filter .22s}
+@media (hover:hover){
+html[data-look="glass"] .stat:hover,html[data-look="glass"] .panel:hover{border-color:rgba(150,255,230,.6);background:radial-gradient(300px circle at var(--mx,50%) var(--my,50%),rgba(150,255,230,.24),transparent 70%),linear-gradient(145deg,rgba(190,255,240,.16),rgba(190,255,240,.06));box-shadow:0 0 0 1px rgba(150,255,230,.35),0 0 36px -4px rgba(111,224,200,.5),0 24px 50px -22px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.2)}
+html[data-look="glass"][data-theme="light"] .stat:hover,html[data-look="glass"][data-theme="light"] .panel:hover{border-color:rgba(15,107,92,.5);background:radial-gradient(300px circle at var(--mx,50%) var(--my,50%),rgba(40,190,160,.20),transparent 70%),linear-gradient(145deg,#fff,rgba(226,246,240,.85));box-shadow:0 0 0 1px rgba(15,107,92,.28),0 0 34px -6px rgba(15,140,115,.45),0 22px 44px -22px rgba(15,60,50,.4),inset 0 1px 0 #fff}
+html[data-look="glass"] .btn:not(:disabled):hover,html[data-look="glass"] nav button:hover,html[data-look="glass"] .lang button:hover,html[data-look="glass"] #themeBtn:hover{filter:brightness(1.12) saturate(1.1)}
+html[data-look="glass"] .btn:not(:disabled):hover{box-shadow:0 0 0 1px rgba(150,255,230,.55),0 0 26px 2px rgba(111,224,200,.65),0 10px 22px -10px rgba(0,0,0,.5)!important}
+html[data-look="glass"][data-theme="light"] .btn:not(:disabled):hover{box-shadow:0 0 0 1px rgba(15,107,92,.4),0 0 24px 2px rgba(20,150,125,.55),0 10px 22px -10px rgba(15,60,50,.5)!important}
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+html[data-look="glass"] .stat:hover,html[data-look="glass"] .panel:hover{transform:scale(1.02)}
+html[data-look="glass"] .btn:not(:disabled):hover{transform:translateY(-1px) scale(1.07)}
+html[data-look="glass"] nav button:hover,html[data-look="glass"] .lang button:hover,html[data-look="glass"] #themeBtn:hover{transform:scale(1.06)}
+html[data-look="glass"] .btn:not(:disabled):active{transform:scale(.97)}
+}
+/* ===== PIN boxes (Classic and Glass) ===== */
+.pinwrap{position:relative;min-height:54px;margin-top:4px}
+.pinrow{display:flex;justify-content:center;gap:8px}
+.pinrow>span{flex:1 1 0;min-width:0;max-width:56px;height:54px;display:grid;place-items:center;border:1.5px solid var(--ln);border-radius:12px;background:var(--bg);color:var(--ink);font-size:26px;line-height:1;font-weight:700;transition:border-color .15s,box-shadow .15s,background .15s}
+.pinrow>span.f{border-color:var(--ac);background:var(--gb)}
+.pinrow>span.a{border-color:var(--ac);box-shadow:0 0 0 3px var(--gb)}
+.pinwrap .pinreal{position:absolute;inset:0;width:100%;height:100%;margin:0!important;padding:0;border:0;opacity:0;font-size:16px;cursor:text;z-index:2}
+.pinwrap.pin-busy .pinreal{pointer-events:none}
+.pinrow.collapse>span{animation:pinsq .5s cubic-bezier(.6,0,.4,1) forwards}
+@keyframes pinsq{0%{transform:none;opacity:1}100%{transform:translateX(var(--dx,0)) scaleX(0);opacity:0}}
+.pinres{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;display:grid;place-items:center;border-radius:12px;font-size:26px;line-height:1;z-index:3;animation:pinpop .35s .3s cubic-bezier(.2,1.5,.4,1) both}
+.pinres.ok{background:var(--gb);border:2px solid var(--ac)}
+.pinres.bad{background:#d92d20;border:2px solid #b42318;color:#fff;font-weight:700;animation:pinpop .35s .3s cubic-bezier(.2,1.5,.4,1) both,pinshake .4s .72s}
+@keyframes pinpop{0%{transform:scale(0);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes pinshake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+@media (prefers-reduced-motion:reduce){.pinrow.collapse>span,.pinres{animation-duration:.01s;animation-delay:0s}}
+<<<<<<< HEAD
+</style></head>
+<body>
+<header><div class="bar"><div class="logo"><i></i>Pharmacy Manager</div>
+<nav id="nav"></nav><div class="lang" role="group" aria-label="Language"><select id="lookSel" aria-label="Theme" onchange="setLook(this.value)"><option value="classic">Classic</option><option value="glass">Glass</option></select><button type="button" id="themeBtn" onclick="toggleTheme()">Day mode</button><button type="button" data-lang="en" onclick="setLanguage('en')">EN</button><button type="button" data-lang="bn" onclick="setLanguage('bn')">বাংলা</button></div></div></header>
+=======
+/* Keep the date and time in the header and give dashboard totals priority. */
+header .bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;padding:10px 16px}
+header .logo{grid-column:1;grid-row:1}
+header .header-clock{grid-column:2;grid-row:1;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.header-clock #liveDate{font-size:12px;font-weight:600;color:var(--mut)}
+.header-clock #liveTime{font-size:19px;font-weight:700;line-height:1.2}
+header #nav{grid-column:1;grid-row:2;min-width:0}
+header .lang{grid-column:2;grid-row:2;margin-left:0;align-items:center}
+.upcoming-summary{padding:10px 14px;margin-bottom:14px}
+.upcoming-summary h3{margin:0}
+.upcoming-summary .expense-empty{color:var(--mut);font-size:13px;margin-left:auto}
+.upcoming-summary .summary-heading{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+@media(max-width:760px){header .bar{gap:8px}header #nav{grid-column:1 / -1;grid-row:3}header .lang{grid-column:1 / -1;grid-row:2;justify-self:end}.header-clock #liveTime{font-size:16px}}
+/* Use the available screen width for the header and work panels. */
+header .bar,main{max-width:none;width:100%;padding-left:clamp(16px,3vw,56px);padding-right:clamp(16px,3vw,56px)}
+header #nav{grid-column:1 / -1;grid-row:2;flex-wrap:wrap}
+.logo{min-width:0;overflow-wrap:anywhere}
+.logo img,.invoice-logo{width:28px;height:28px;object-fit:contain;flex:none;border-radius:6px}
+.logo img[hidden],.logo i[hidden]{display:none}
+.settings-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;align-items:start}
+.settings-grid .panel{margin:0;padding:20px}
+.settings-grid label{display:block;margin:12px 0}
+.settings-grid textarea{width:100%;font:inherit;min-height:80px;resize:vertical}
+.brand-preview{display:flex;gap:10px;align-items:center;margin:10px 0}
+.brand-preview img{width:40px;height:40px;object-fit:contain}
+.invoice-logo{vertical-align:middle;margin-right:6px}
+.invoice-address{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--mut);margin:3px 0}
+@media(max-width:760px){header #nav{grid-column:1 / -1;grid-row:2;flex-wrap:nowrap}}
+</style></head>
+<body>
+<header><div class="bar"><div class="logo"><i id="defaultLogo"></i><img id="shopLogo" alt="" hidden><span id="shopName">Pharmacy Manager</span></div>
+<div class="header-clock" aria-label="Local date and time"><div id="liveDate"></div><div id="liveTime"></div></div><nav id="nav"></nav></div></header>
+>>>>>>> 0e5b812 (Add shop branding, settings and responsive dashboard layout)
+<main id="app"></main>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status"></div>
+<script src="features.js"></script>
+<script src="ux.js"></script>
+<script src="expenses.js"></script>
+<<<<<<< HEAD
+=======
+<script src="bills.js"></script>
+>>>>>>> 0e5b812 (Add shop branding, settings and responsive dashboard layout)
+<script src="import.js"></script>
+<script src="i18n.js"></script>
+<script src="settings.js"></script>
+<script>
+const KEY='pharmacy-manager-v1';
+let S={meds:[],sales:[]},tab='dash',cart=[],q='',flt='all';
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const e=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const money=n=>'৳'+(+n).toLocaleString('en-US',{maximumFractionDigits:2});
+const today=()=>new Date(new Date().toDateString());
+const days=d=>Math.round((new Date(d)-today())/864e5);
+const addDays=n=>{const d=today();d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
+const $=s=>document.querySelector(s);
+/* Data is kept in a real file (via the Python side). If that is unavailable, it falls back to localStorage. */
+let useFile=typeof eel!=='undefined',saving=Promise.resolve();
+const wait=ms=>new Promise((_,no)=>setTimeout(()=>no(new Error('timeout')),ms));
+function save(){
+ const data=JSON.stringify(S);
+ if(!useFile){try{localStorage.setItem(KEY,data)}catch(x){}return}
+ saving=saving.then(()=>eel.save_data(data)()).then(ok=>{if(!ok)toast('Could not save data')}).catch(()=>toast('Could not save data'))}
+async function load(){
+ if(useFile){try{const r=await Promise.race([eel.load_data()(),wait(15000)]);if(r){S=JSON.parse(r);return}}catch(x){useFile=false}}
+ try{const r=localStorage.getItem(KEY);if(r){S=JSON.parse(r);save();return}}catch(x){}
+ S.meds=[
+ ['Napa 500 mg','Paracetamol','Tablet','Beximco','B2301',addDays(420),240,60,1.2],
+ ['Seclo 20','Omeprazole','Capsule','Square','S8810',addDays(300),120,40,6],
+ ['Fexo 120','Fexofenadine','Tablet','Square','F1175',addDays(35),18,30,8],
+ ['Maxpro 20','Esomeprazole','Capsule','Renata','M4402',addDays(210),9,25,7],
+ ['Zimax 500','Azithromycin','Tablet','Square','Z0987',addDays(-12),30,20,35],
+ ['Filmet 400','Metronidazole','Tablet','Beximco','F7721',addDays(500),150,50,2.5],
+ ['Saline ORS','Oral rehydration','Sachet','Renata','O3310',addDays(380),200,80,5]
+ ].map(a=>({id:uid(),name:a[0],generic:a[1],form:a[2],supplier:a[3],batch:a[4],exp:a[5],qty:a[6],min:a[7],price:a[8]}));
+ save()}
+function st(m){const d=days(m.exp);
+ if(d<0)return['Expired','d'];if(m.qty<=0)return['Out of stock','d'];
+ if(d<=60)return['Expires in '+d+' d','w'];if(m.qty<=m.min)return['Low stock','w'];return['OK','']}
+const tag=m=>{const[t,c]=st(m);return`<span class="tag ${c}">${t}</span>`};
+function toast(t){const x=$('#toast');x.textContent=t;x.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>x.classList.remove('on'),2200)}
+const TABS=[['dash','Dashboard'],['inv','Inventory'],['sell','New sale'],['hist','Sales history'],['data','Reports & backup']];
+function go(t){tab=t;render()}
+function render(){
+ $('#nav').innerHTML=TABS.map(t=>`<button data-k="${t[0]}" title="${t[1]}" class="${t[0]==tab?'on':''}" onclick="go('${t[0]}')">${t[1]}</button>`).join('');
+ ({dash:dash,inv:inv,sell:sell,hist:hist,data:dataTools})[tab]()}
+/* Data tools: exports use browser APIs; backups remain portable JSON. */
+function csvCell(v){return '"'+String(v==null?'':v).replace(/"/g,'""')+'"'}
+function downloadFile(name,content,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function exportInventory(){
+ const cols=['Medicine','Generic name','Form','Supplier','Batch','Expiry','Quantity','Reorder level','Sale price'];
+ const rows=S.meds.map(m=>[m.name,m.generic,m.form,m.supplier,m.batch,m.exp,m.qty,m.min,m.price]);
+ downloadFile('pharmacy-inventory-'+new Date().toISOString().slice(0,10)+'.csv','\ufeff'+[cols,...rows].map(r=>r.map(csvCell).join(',')).join('\r\n'),'text/csv;charset=utf-8')
+}
+function exportSales(){
+ const cols=['Bill','Date','Customer','Medicine','Quantity','Unit price','Subtotal','Discount percent','Bill total'];
+ const rows=[];S.sales.forEach(s=>s.items.forEach(i=>rows.push([s.id,s.t,s.cust,i.name,i.qty,i.price,s.sub,s.disc,s.total])));
+ downloadFile('pharmacy-sales-'+new Date().toISOString().slice(0,10)+'.csv','\ufeff'+[cols,...rows].map(r=>r.map(csvCell).join(',')).join('\r\n'),'text/csv;charset=utf-8')
+}
+function exportBackup(){downloadFile('pharmacy-backup-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(S,null,2),'application/json;charset=utf-8')}
+function restoreBackup(input){
+ const file=input.files&&input.files[0];if(!file)return;
+ const reader=new FileReader();reader.onload=()=>{try{const x=JSON.parse(reader.result);if(!x||!Array.isArray(x.meds)||!Array.isArray(x.sales)||!x.meds.every(m=>m&&typeof m==='object'&&typeof m.name==='string'&&Number.isFinite(+m.qty))||!x.sales.every(s=>s&&typeof s==='object'&&Array.isArray(s.items)&&Number.isFinite(+s.total)))throw Error('shape');
+   if(!confirm(i18nText('Replace current medicines and sales with the selected backup? Export a backup first if you may need the current data.')))return;
+   S={...S,meds:x.meds,sales:x.sales,staff:Array.isArray(x.staff)?x.staff:S.staff,movements:Array.isArray(x.movements)?x.movements:S.movements,purchases:Array.isArray(x.purchases)?x.purchases:S.purchases,activity:Array.isArray(x.activity)?x.activity:S.activity,expenses:Array.isArray(x.expenses)?x.expenses:S.expenses,catalog:Array.isArray(x.catalog)?x.catalog:S.catalog};currentStaff=null;save();toast('Backup restored');showStaffLogin()
+  }catch(err){toast('That file is not a valid Pharmacy Manager backup.')}finally{input.value=''}};reader.readAsText(file)
+}
+function dataTools(){
+ $('#app').innerHTML=`<h2>Reports & backup</h2><div class="two">
+ <section class="panel"><h3>Export reports</h3><p style="color:var(--mut)">Download a spreadsheet-friendly snapshot of current inventory or recorded sales.</p>
+ <div class="acts" style="justify-content:flex-start"><button class="btn" onclick="exportInventory()">Export inventory CSV</button><button class="btn o" onclick="exportSales()">Export sales CSV</button></div></section>
+ <section class="panel"><h3>Backup and restore</h3><p style="color:var(--mut)">Save a portable copy of your medicines and sales. Restore replaces the current records.</p>
+ <div class="acts" style="justify-content:flex-start"><button class="btn" onclick="exportBackup()">Download JSON backup</button><label class="btn o" style="cursor:pointer">Restore from backup<input type="file" accept=".json,application/json" style="display:none" onchange="restoreBackup(this)"></label></div></section></div>
+ <div class="panel"><h3>What the exports contain</h3><div class="item"><div>Inventory CSV<small>Medicine details, batch and expiry, quantity, reorder level and sale price.</small></div></div><div class="item"><div>Sales CSV<small>One row per medicine line, with bill, customer, date, price and total.</small></div></div><div class="item"><div>JSON backup<small>Restorable copy of the app's current medicine and sales records.</small></div></div></div>`
+}
+/* Dashboard */
+function dash(){
+ const ts=S.sales.filter(s=>s.t.slice(0,10)==new Date().toISOString().slice(0,10));
+ const low=S.meds.filter(m=>m.qty<=m.min&&days(m.exp)>=0);
+ const exp=S.meds.filter(m=>days(m.exp)<=60).sort((a,b)=>a.exp<b.exp?-1:1);
+ const val=S.meds.reduce((a,m)=>a+m.qty*m.price,0);
+ $('#app').innerHTML=`<h2>Dashboard</h2><div class="grid">
+ <div class="stat"><b>${money(ts.reduce((a,s)=>a+s.total,0))}</b><span>Sales today (${ts.length} bills)</span></div>
+ <div class="stat"><b>${S.meds.length}</b><span>Medicines listed</span></div>
+ <div class="stat w"><b>${low.length}</b><span>Need reordering</span></div>
+ <div class="stat d"><b>${exp.length}</b><span>Expired or expiring in 60 days</span></div>
+ <div class="stat"><b>${money(val)}</b><span>Stock value at sale price</span></div></div>
+ <div class="two"><div class="panel"><h3>Reorder soon</h3>${low.length?low.map(m=>`<div class="item"><div>${e(m.name)}<small>${e(m.supplier)} · ${m.qty} left (minimum ${m.min})</small></div><button class="btn o s" onclick="restock('${m.id}')">Restock</button></div>`).join(''):'<div class="empty">Everything is above its minimum level.</div>'}</div>
+ <div class="panel"><h3>Expiry watch</h3>${exp.length?exp.map(m=>`<div class="item"><div>${e(m.name)}<small>Batch ${e(m.batch)} · ${e(m.exp)} · ${m.qty} units</small></div>${tag(m)}</div>`).join(''):'<div class="empty">No batches expire in the next 60 days.</div>'}</div></div>`}
+/* Inventory */
+function inv(){
+ $('#app').innerHTML=`<h2>Inventory</h2><div class="tools"><input id="q" placeholder="Search name, generic or supplier" value="${e(q)}" oninput="q=this.value;invRows()">
+ <select onchange="flt=this.value;invRows()"><option value="all">All items</option><option value="low">Low or out of stock</option><option value="exp">Expired or expiring</option></select>
+ <button class="btn" onclick="medForm()">Add medicine</button><button class="btn o" onclick="importDialog()">Import Excel</button></div>
+ <div class="panel tw"><table><thead><tr><th>Medicine</th><th>Batch / expiry</th><th class="r">Stock</th><th class="r">Price</th><th>Status</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>`;
+ document.querySelector('#app select').value=flt;invRows()}
+function invRows(){
+ const k=q.toLowerCase();
+ const L=S.meds.filter(m=>(m.name+m.generic+m.supplier+(m.barcode||'')).toLowerCase().includes(k)&&(flt=='all'||(flt=='low'&&m.qty<=m.min)||(flt=='exp'&&days(m.exp)<=60)));
+ $('#rows').innerHTML=L.length?L.map(m=>`<tr><td>${e(m.name)}<small>${e(m.generic)} · ${e(m.form)} · ${e(m.supplier)}</small></td><td>${e(m.batch)}<small>${e(m.exp)}</small></td><td class="r">${m.qty}<small>min ${m.min}</small></td><td class="r">${money(m.price)}</td><td>${tag(m)}</td>
+ <td class="r" style="white-space:nowrap"><button class="btn o s" onclick="restock('${m.id}')">Restock</button> <button class="btn o s" onclick="medForm('${m.id}')">Edit</button> <button class="btn x s" onclick="del('${m.id}')">Delete</button></td></tr>`).join(''):'<tr><td colspan="6" class="empty">No medicines match. Add one or change the filter.</td></tr>'}
+function medForm(id){
+ const m=S.meds.find(x=>x.id==id)||{name:'',generic:'',form:'Tablet',supplier:'',batch:'',exp:addDays(365),qty:0,min:20,price:0};
+ const f=(k,l,t='text')=>`<label>${l}<input id="f_${k}" type="${t}" value="${e(m[k])}" ${t=='number'?'min="0" step="any"':''}></label>`;
+ $('#dlg').innerHTML=`<h3>${id?'Edit medicine':'Add medicine'}</h3>${id?'':catalogSearchRow()}<div class="row">${f('name','Brand name')}${f('generic','Generic name')}</div>
+ <div class="row">${f('form','Form (tablet, syrup…)')}${f('supplier','Supplier')}</div>
+ <div class="row">${f('batch','Batch no.')}${f('exp','Expiry date','date')}</div>
+ <div class="row">${f('qty','Quantity','number')}${f('min','Reorder level','number')}</div>
+ <div class="row">${f('price','Sale price per unit (৳)','number')}<span></span></div>
+ <div class="acts"><button class="btn o" onclick="$('#dlg').close()">Cancel</button><button class="btn" onclick="saveMed('${id||''}')">Save medicine</button></div>`;
+ openDialog($('#dlg'))}
+function saveMed(id){
+ const g=k=>$('#f_'+k).value.trim();
+ if(!g('name')||!g('exp')||isNaN(+g('price'))||g('price')===''){toast('Enter a name, expiry date and price.');return}
+ const o={name:g('name'),generic:g('generic'),form:g('form'),supplier:g('supplier'),batch:g('batch'),exp:g('exp'),qty:Math.max(0,+g('qty')||0),min:Math.max(0,+g('min')||0),price:Math.max(0,+g('price'))};
+ if(id)Object.assign(S.meds.find(m=>m.id==id),o);else S.meds.push({id:uid(),...o});
+ save();$('#dlg').close();toast('Medicine saved');render()}
+function restock(id){
+ const m=S.meds.find(x=>x.id==id);
+ $('#dlg').innerHTML=`<h3>Restock ${e(m.name)}</h3><p style="color:var(--mut);margin-top:0">Currently ${m.qty} in stock.</p>
+ <label>Units received<input id="rq" type="number" min="1" value="${Math.max(m.min*2-m.qty,10)}"></label>
+ <div class="acts"><button class="btn o" onclick="$('#dlg').close()">Cancel</button><button class="btn" onclick="doRestock('${id}')">Add stock</button></div>`;
+ openDialog($('#dlg'))}
+function doRestock(id){
+ const n=Math.floor(+$('#rq').value);if(!(n>0)){toast('Enter units greater than zero.');return}
+ S.meds.find(x=>x.id==id).qty+=n;save();$('#dlg').close();toast('Stock added');render()}
+function del(id){
+ const m=S.meds.find(x=>x.id==id);
+ $('#dlg').innerHTML=`<h3>Delete ${e(m.name)}?</h3><p>This removes the medicine from inventory. Past sales keep their records.</p>
+ <div class="acts"><button class="btn o" onclick="$('#dlg').close()">Keep</button><button class="btn x" onclick="S.meds=S.meds.filter(x=>x.id!='${id}');save();$('#dlg').close();toast('Medicine deleted');render()">Delete medicine</button></div>`;
+ openDialog($('#dlg'))}
+/* Sell */
+function sell(){
+ $('#app').innerHTML=`<h2>New sale</h2><div class="sell"><div class="panel"><input id="sq" placeholder="Search medicine, generic or scan barcode" oninput="sRes()" onkeydown="if(event.key==='Enter'){event.preventDefault();scanBarcode()}"><div id="res"></div></div>
+ <div class="panel"><h3>Bill</h3><div id="cart"></div>
+ <div class="row" style="margin-top:10px"><label>Customer<input id="cust" placeholder="Walk-in"></label><label>Discount (%)<input id="disc" type="number" min="0" max="100" value="0" oninput="sCart()"></label></div>
+ <div class="tot"><span>Total</span><span id="tt"></span></div><button class="btn" id="done" style="width:100%" onclick="complete()">Complete sale</button></div></div>`;
+ sRes();sCart()}
+function sRes(){
+ const k=($('#sq')||{value:''}).value.toLowerCase();
+ const L=S.meds.filter(m=>(m.name+m.generic+(m.barcode||'')).toLowerCase().includes(k)).slice(0,30);
+ $('#res').innerHTML=L.length?L.map(m=>{const ok=m.qty>0&&days(m.exp)>=0;return`<div class="item ${ok?'pick':''}" ${ok?`onclick="add('${m.id}')"`:''}><div>${e(m.name)}<small>${e(m.generic)} · ${m.qty} in stock · exp ${e(m.exp)}</small></div><div>${ok?money(m.price):tag(m)}</div></div>`}).join(''):'<div class="empty">No medicine found.</div>'}
+function add(id){
+ const m=S.meds.find(x=>x.id==id),c=cart.find(x=>x.id==id);
+ if(c){if(c.qty<m.qty)c.qty++;else toast('Only '+m.qty+' in stock.')}else cart.push({id,qty:1});
+ sCart()}
+function setQ(id,v){
+ const m=S.meds.find(x=>x.id==id),c=cart.find(x=>x.id==id);let n=Math.floor(+v);
+ if(!(n>0))n=1;if(n>m.qty){n=m.qty;toast('Only '+m.qty+' in stock.')}c.qty=n;sCart()}
+function sTotal(){
+ const sub=cart.reduce((a,c)=>a+c.qty*S.meds.find(m=>m.id==c.id).price,0);
+ const d=Math.min(100,Math.max(0,+($('#disc')||{value:0}).value||0));
+ return{sub,d,total:Math.round(sub*(100-d))/100}}
+function sCart(){
+ $('#cart').innerHTML=cart.length?cart.map(c=>{const m=S.meds.find(x=>x.id==c.id);return`<div class="item"><div>${e(m.name)}<small>${money(m.price)} each</small></div><div style="display:flex;gap:6px;align-items:center"><input class="qty" type="number" min="1" value="${c.qty}" onchange="setQ('${c.id}',this.value)"><button class="btn x s" aria-label="Remove ${e(m.name)}" onclick="cart=cart.filter(x=>x.id!='${c.id}');sCart()">Remove</button></div></div>`}).join(''):'<div class="empty">Pick medicines from the list to start a bill.</div>';
+ $('#tt').textContent=money(sTotal().total);$('#done').disabled=!cart.length}
+function complete(){
+ const T=sTotal(),items=[];
+ for(const c of cart){const m=S.meds.find(x=>x.id==c.id);if(c.qty>m.qty||days(m.exp)<0){toast('Check stock for '+m.name);return}items.push({name:m.name,qty:c.qty,price:m.price})}
+ cart.forEach(c=>S.meds.find(x=>x.id==c.id).qty-=c.qty);
+ const s={id:'INV-'+String(S.sales.length+1).padStart(4,'0'),t:new Date().toISOString(),cust:$('#cust').value.trim()||'Walk-in',items,sub:T.sub,disc:T.d,total:T.total};
+ S.sales.push(s);save();cart=[];toast('Sale completed');sell();receipt(s.id)}
+function receipt(id){
+ const s=S.sales.find(x=>x.id==id);
+ $('#dlg').innerHTML=`<div class="rc"><h3 style="font-family:inherit">${shopDetails().logo?`<img class="invoice-logo" src="${e(shopDetails().logo)}" alt="">`:''}${e(shopDetails().name)} · ${e(s.id)}</h3>${shopDetails().address?`<p class="invoice-address">${e(shopDetails().address)}</p>`:''}<div style="color:var(--mut)">${new Date(s.t).toLocaleString()}<br>Customer: ${e(s.cust)}</div><hr style="border:0;border-top:1px dashed var(--ln);margin:10px 0">
+ ${s.items.map(i=>`<div class="item"><span>${e(i.name)} × ${i.qty}</span><span>${money(i.qty*i.price)}</span></div>`).join('')}
+ <hr style="border:0;border-top:1px dashed var(--ln);margin:10px 0"><div class="item"><span>Subtotal</span><span>${money(s.sub)}</span></div>${s.disc?`<div class="item"><span>Discount ${s.disc}%</span><span>−${money(s.sub-s.total)}</span></div>`:''}<div class="item"><b>Total</b><b>${money(s.total)}</b></div></div>
+ <div class="acts"><button class="btn o" onclick="window.print()">Print</button><button class="btn" onclick="$('#dlg').close()">Close</button></div>`;
+ openDialog($('#dlg'))}
+/* History */
+function hist(){
+ const L=[...S.sales].reverse(),sum=S.sales.reduce((a,s)=>a+s.total,0);
+ $('#app').innerHTML=`<h2>Sales history</h2><div class="grid"><div class="stat"><b>${S.sales.length}</b><span>Bills issued</span></div><div class="stat"><b>${money(sum)}</b><span>Total sales</span></div></div>
+ <div class="panel tw">${L.length?`<table><thead><tr><th>Bill</th><th>Date</th><th>Customer</th><th>Items</th><th class="r">Total</th><th></th></tr></thead><tbody>${L.map(s=>`<tr><td>${s.id}</td><td>${new Date(s.t).toLocaleString()}</td><td>${e(s.cust)}</td><td>${s.items.reduce((a,i)=>a+i.qty,0)}</td><td class="r">${money(s.total)}</td><td class="r"><button class="btn o s" onclick="receipt('${s.id}')">View</button></td></tr>`).join('')}</tbody></table>`:'<div class="empty">No sales yet. Complete a bill in New sale and it will show up here.</div>'}</div>`}
+load().then(()=>{initFeatures();installFeatures();installBills();applyShopBrand();render();window.appReady=true});
+</script></body></html>
