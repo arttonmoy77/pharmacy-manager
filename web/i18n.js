@@ -5,6 +5,19 @@
    port each launch, which would reset localStorage, so the data file is used. */
 (function () {
   var BN = {
+    "Settings": "সেটিংস",
+    "Shop branding": "দোকানের পরিচিতি",
+    "Shop name": "দোকানের নাম",
+    "Shop address": "দোকানের ঠিকানা",
+    "Shop logo": "দোকানের লোগো",
+    "Remove logo": "লোগো সরান",
+    "Save branding": "পরিচিতি সংরক্ষণ করুন",
+    "Appearance": "চেহারা",
+    "Interface style": "ইন্টারফেসের ধরন",
+    "Color mode": "রঙের মোড",
+    "System default": "সিস্টেমের ডিফল্ট",
+    "Language": "ভাষা",
+    "App layout": "অ্যাপের বিন্যাস",
     "Dashboard": "ড্যাশবোর্ড",
     "Inventory": "মজুদ তালিকা",
     "New sale": "নতুন বিক্রয়",

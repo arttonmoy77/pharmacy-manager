@@ -186,18 +186,48 @@ html[data-look="glass"] .btn:not(:disabled):active{transform:scale(.97)}
 @keyframes pinpop{0%{transform:scale(0);opacity:0}100%{transform:scale(1);opacity:1}}
 @keyframes pinshake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
 @media (prefers-reduced-motion:reduce){.pinrow.collapse>span,.pinres{animation-duration:.01s;animation-delay:0s}}
+/* Keep the date and time in the header and give dashboard totals priority. */
+header .bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;padding:10px 16px}
+header .logo{grid-column:1;grid-row:1}
+header .header-clock{grid-column:2;grid-row:1;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.header-clock #liveDate{font-size:12px;font-weight:600;color:var(--mut)}
+.header-clock #liveTime{font-size:19px;font-weight:700;line-height:1.2}
+header #nav{grid-column:1;grid-row:2;min-width:0}
+header .lang{grid-column:2;grid-row:2;margin-left:0;align-items:center}
+.upcoming-summary{padding:10px 14px;margin-bottom:14px}
+.upcoming-summary h3{margin:0}
+.upcoming-summary .expense-empty{color:var(--mut);font-size:13px;margin-left:auto}
+.upcoming-summary .summary-heading{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+@media(max-width:760px){header .bar{gap:8px}header #nav{grid-column:1 / -1;grid-row:3}header .lang{grid-column:1 / -1;grid-row:2;justify-self:end}.header-clock #liveTime{font-size:16px}}
+/* Use the available screen width for the header and work panels. */
+header .bar,main{max-width:none;width:100%;padding-left:clamp(16px,3vw,56px);padding-right:clamp(16px,3vw,56px)}
+header #nav{grid-column:1 / -1;grid-row:2;flex-wrap:wrap}
+.logo{min-width:0;overflow-wrap:anywhere}
+.logo img,.invoice-logo{width:28px;height:28px;object-fit:contain;flex:none;border-radius:6px}
+.logo img[hidden],.logo i[hidden]{display:none}
+.settings-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;align-items:start}
+.settings-grid .panel{margin:0;padding:20px}
+.settings-grid label{display:block;margin:12px 0}
+.settings-grid textarea{width:100%;font:inherit;min-height:80px;resize:vertical}
+.brand-preview{display:flex;gap:10px;align-items:center;margin:10px 0}
+.brand-preview img{width:40px;height:40px;object-fit:contain}
+.invoice-logo{vertical-align:middle;margin-right:6px}
+.invoice-address{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--mut);margin:3px 0}
+@media(max-width:760px){header #nav{grid-column:1 / -1;grid-row:2;flex-wrap:nowrap}}
 </style></head>
 <body>
-<header><div class="bar"><div class="logo"><i></i>Pharmacy Manager</div>
-<nav id="nav"></nav><div class="lang" role="group" aria-label="Language"><select id="lookSel" aria-label="Theme" onchange="setLook(this.value)"><option value="classic">Classic</option><option value="glass">Glass</option></select><button type="button" id="themeBtn" onclick="toggleTheme()">Day mode</button><button type="button" data-lang="en" onclick="setLanguage('en')">EN</button><button type="button" data-lang="bn" onclick="setLanguage('bn')">বাংলা</button></div></div></header>
+<header><div class="bar"><div class="logo"><i id="defaultLogo"></i><img id="shopLogo" alt="" hidden><span id="shopName">Pharmacy Manager</span></div>
+<div class="header-clock" aria-label="Local date and time"><div id="liveDate"></div><div id="liveTime"></div></div><nav id="nav"></nav></div></header>
 <main id="app"></main>
 <dialog id="dlg"></dialog>
 <div id="toast" role="status"></div>
 <script src="features.js"></script>
 <script src="ux.js"></script>
 <script src="expenses.js"></script>
+<script src="bills.js"></script>
 <script src="import.js"></script>
 <script src="i18n.js"></script>
+<script src="settings.js"></script>
 <script>
 const KEY='pharmacy-manager-v1';
 let S={meds:[],sales:[]},tab='dash',cart=[],q='',flt='all';
@@ -356,7 +386,7 @@ function complete(){
  S.sales.push(s);save();cart=[];toast('Sale completed');sell();receipt(s.id)}
 function receipt(id){
  const s=S.sales.find(x=>x.id==id);
- $('#dlg').innerHTML=`<div class="rc"><h3 style="font-family:inherit">Pharmacy Manager · ${s.id}</h3><div style="color:var(--mut)">${new Date(s.t).toLocaleString()}<br>Customer: ${e(s.cust)}</div><hr style="border:0;border-top:1px dashed var(--ln);margin:10px 0">
+ $('#dlg').innerHTML=`<div class="rc"><h3 style="font-family:inherit">${shopDetails().logo?`<img class="invoice-logo" src="${e(shopDetails().logo)}" alt="">`:''}${e(shopDetails().name)} · ${e(s.id)}</h3>${shopDetails().address?`<p class="invoice-address">${e(shopDetails().address)}</p>`:''}<div style="color:var(--mut)">${new Date(s.t).toLocaleString()}<br>Customer: ${e(s.cust)}</div><hr style="border:0;border-top:1px dashed var(--ln);margin:10px 0">
  ${s.items.map(i=>`<div class="item"><span>${e(i.name)} × ${i.qty}</span><span>${money(i.qty*i.price)}</span></div>`).join('')}
  <hr style="border:0;border-top:1px dashed var(--ln);margin:10px 0"><div class="item"><span>Subtotal</span><span>${money(s.sub)}</span></div>${s.disc?`<div class="item"><span>Discount ${s.disc}%</span><span>−${money(s.sub-s.total)}</span></div>`:''}<div class="item"><b>Total</b><b>${money(s.total)}</b></div></div>
  <div class="acts"><button class="btn o" onclick="window.print()">Print</button><button class="btn" onclick="$('#dlg').close()">Close</button></div>`;
@@ -366,5 +396,5 @@ function hist(){
  const L=[...S.sales].reverse(),sum=S.sales.reduce((a,s)=>a+s.total,0);
  $('#app').innerHTML=`<h2>Sales history</h2><div class="grid"><div class="stat"><b>${S.sales.length}</b><span>Bills issued</span></div><div class="stat"><b>${money(sum)}</b><span>Total sales</span></div></div>
  <div class="panel tw">${L.length?`<table><thead><tr><th>Bill</th><th>Date</th><th>Customer</th><th>Items</th><th class="r">Total</th><th></th></tr></thead><tbody>${L.map(s=>`<tr><td>${s.id}</td><td>${new Date(s.t).toLocaleString()}</td><td>${e(s.cust)}</td><td>${s.items.reduce((a,i)=>a+i.qty,0)}</td><td class="r">${money(s.total)}</td><td class="r"><button class="btn o s" onclick="receipt('${s.id}')">View</button></td></tr>`).join('')}</tbody></table>`:'<div class="empty">No sales yet. Complete a bill in New sale and it will show up here.</div>'}</div>`}
-load().then(()=>{initFeatures();installFeatures();render();window.appReady=true});
+load().then(()=>{initFeatures();installFeatures();installBills();applyShopBrand();render();window.appReady=true});
 </script></body></html>

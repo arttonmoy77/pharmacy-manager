@@ -22,7 +22,7 @@ function managerFeatureAllowed(permission){
 function visibleTabs(){
  const capability={dash:'reports',inv:'inventory',sell:'sales',hist:'sales',buy:'purchases',data:'reports'};
  const configured=Array.isArray(S.layoutTabs)?S.layoutTabs:null;
- const list=TABS.filter(([key])=>(key==='staff'||!configured||configured.includes(key))&&(key==='data'?managerCan('reports'):!capability[key]||managerCan(capability[key])));
+ const list=TABS.filter(([key])=>(['staff','settings'].includes(key)||!configured||configured.includes(key))&&(key==='data'?managerCan('reports'):!capability[key]||managerCan(capability[key])));
  if(isRootAdmin()){const i=list.findIndex(t=>t[0]==='staff');list.splice(i<0?list.length:i,0,['exp','Expenses'])}
  return list
 }
@@ -58,7 +58,7 @@ function initFeatures(){
  S.catalog=Array.isArray(S.catalog)?S.catalog:[];
  ensureCEO();
  S.meds.forEach(m=>{if(m.unitCost==null)m.unitCost=null;if(m.barcode==null)m.barcode=''});
- TABS.push(['buy','Purchases'],['staff','Staff & activity']);
+ TABS.push(['buy','Purchases'],['staff','Staff & activity'],['settings','Settings']);
  if(S.staff.length)showStaffLogin();else showFirstStaffSetup();
 }
 const safeDate=()=>new Date().toISOString();
@@ -236,6 +236,7 @@ function installFeatures(){
    applyTheme();
    if(!currentStaff){$('#app').innerHTML='';if(!$('#dlg').open)showStaffLogin();return}
    if(!visibleTabs().some(t=>t[0]===tab))tab=visibleTabs()[0]?.[0]||'staff';
+   if(tab==='settings'){navBar();settingsPage();return}
    if(tab==='buy'){navBar();purchasePage();return}
    if(tab==='staff'){navBar();staffPage();return}
    if(tab==='exp'){navBar();expensesPage();return}
@@ -382,7 +383,7 @@ function staffPage(){
  const movementPanel=viewReports?`<div class="panel"><h3>Stock movement history</h3><button class="btn o s" onclick="exportMovements()">Export movement CSV</button>${S.movements.length?`<div class="tw"><table><thead><tr><th>Date</th><th>Staff</th><th>Medicine / batch</th><th>Type</th><th class="r">Change</th><th class="r">Balance</th><th>Reason / reference</th></tr></thead><tbody>${S.movements.slice(0,150).map(m=>`<tr><td>${new Date(m.t).toLocaleString()}</td><td>${e(m.staff)}</td><td>${e(m.medicine)}<small>${e(m.batch)}</small></td><td>${e(m.kind)}</td><td class="r">${m.quantity>0?'+':''}${m.quantity}</td><td class="r">${m.after}</td><td>${e(m.reason||'')}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Stock changes will appear here.</div>'}</div>`:'';
  const management=ceo?`<button class="btn" style="margin-top:12px" onclick="addStaffForm()">Add account</button>`:'';
  const recovery=ceo?`<button class="btn o" style="margin-top:8px" onclick="generateCEORecoveryCode()">${S.managerRecovery?.hash?'Replace':'Create'} CEO recovery code</button><p style="color:var(--mut);margin-bottom:0">Only the CEO can assign account access, change the shared app layout, and add or remove accounts. Store the recovery code somewhere private; it is shown once and replaces the previous code.</p>`:admin&&!canManageStaff?'<p style="color:var(--mut)">This manager account cannot manage staff PINs.</p>':'';
- const layout=ceo?'<button class="btn o" style="margin-top:8px" onclick="showLayoutOptions()">Customize app layout</button>':'';
+ const layout='';
   $('#app').innerHTML=`<h2>Staff & activity</h2><div class="two"><div class="panel"><h3>Signed in as ${e(currentStaff?.name||'')}</h3><p style="color:var(--mut)">Role: ${e(currentStaff?.role||'Staff')}. Lock the app when stepping away.</p><button class="btn o" onclick="lockApp()">Lock app</button><button class="btn o s" style="margin-top:10px" onclick="changeMyPin()">Change my PIN</button><h3 style="margin-top:20px">Staff section</h3>${search}${accountRows||(q?'<div class="empty">No staff match that search.</div>':'<div class="empty">No staff accounts found.</div>')}${management}${layout}${recovery}</div>${activityPanel}</div>${movementPanel}`
 }function staffPhotoMarkup(photo,name,size=54){
  const initials=String(name||'?').trim().split(/\s+/).slice(0,2).map(part=>part[0]||'').join('').toUpperCase()||'?';
@@ -424,7 +425,7 @@ function setManagerPermission(id,permission,enabled){
 function showLayoutOptions(){
  if(!requireCEO())return;
  const selected=Array.isArray(S.layoutTabs)?S.layoutTabs:TABS.map(([key])=>key);
- const options=TABS.map(([key,label])=>`<label class="item" style="cursor:pointer"><span>${e(label)}${['dash','staff'].includes(key)?' · always shown':''}</span><input type="checkbox" value="${e(key)}" style="width:auto;margin:0" ${['dash','staff'].includes(key)?'checked disabled':selected.includes(key)?'checked':''} aria-label="Show ${e(label)} in the app menu"></label>`).join('');
+ const options=TABS.map(([key,label])=>`<label class="item" style="cursor:pointer"><span>${e(label)}${['dash','staff','settings'].includes(key)?' · always shown':''}</span><input type="checkbox" value="${e(key)}" style="width:auto;margin:0" ${['dash','staff','settings'].includes(key)?'checked disabled':selected.includes(key)?'checked':''} aria-label="Show ${e(label)} in the app menu"></label>`).join('');
  setDialog('Customize app layout',`<p style="color:var(--mut)">Choose which existing sections appear in the shared app menu. A visible section does not grant access; each account still needs its assigned permission.</p><div id="layoutOptions" class="panel">${options}</div><div class="acts"><button class="btn o" onclick="$('#dlg').close()">Cancel</button><button class="btn o" onclick="resetAppLayout()">Show all sections</button><button class="btn" onclick="saveAppLayout()">Save layout</button></div>`)
 }
 function saveAppLayout(){
